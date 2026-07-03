@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia de Dança Glamour Dance | Semba & Kizomba — Huambo</title>
+<meta name="description" content="Academia de Dança Glamour Dance — aulas de Semba, Kizomba, Kuduro e muito mais no Huambo. Inscreve-te e dança com a gente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root {
+  --noir: #150607;
+  --ember: #C81733;
+  --champagne: #C6A256;
+  --ivory: #F5EBDE;
+  --smoke: #241011;
+  --display: 'Fraunces', serif;
+  --corpo: 'Work Sans', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--corpo);
+  background: var(--noir);
+  color: var(--ivory);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; }
+
+/* ============ HEADER ============ */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 50px;
+  background: rgba(21, 6, 7, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--champagne);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.marca { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.marca img { height: 54px; width: auto; border-radius: 6px; }
+.marca .nome-marca { display: flex; flex-direction: column; line-height: 1.15; }
+.marca .nome-marca strong { font-family: var(--display); color: var(--champagne); font-size: 1.15em; letter-spacing: 0.5px; }
+.marca .nome-marca span { font-size: 0.68em; letter-spacing: 2px; text-transform: uppercase; color: var(--ivory); opacity: 0.7; }
+
+nav { display: flex; gap: 28px; }
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: 0.3s;
+}
+nav a:hover { color: var(--ember); border-bottom-color: var(--ember); }
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.menu-toggle span { width: 26px; height: 2px; background: var(--champagne); display: block; }
+
+/* ============ HERO ============ */
+#inicio {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 50px;
+  gap: 60px;
+  background:
+    radial-gradient(ellipse at 75% 50%, rgba(200, 23, 51, 0.18), transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(198, 162, 86, 0.10), transparent 55%),
+    var(--noir);
+  overflow: hidden;
+}
+
+.hero-texto { position: relative; z-index: 2; max-width: 560px; }
+
+.eyebrow {
+  font-family: var(--corpo);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.78em;
+  color: var(--champagne);
+  margin-bottom: 18px;
+  display: block;
+}
+
+#inicio h1 {
+  font-size: 3.2em;
+  line-height: 1.08;
+  color: var(--ivory);
+  margin-bottom: 22px;
+}
+
+#inicio h1 em { font-style: italic; color: var(--ember); }
+
+#inicio p.lead {
+  font-size: 1.1em;
+  max-width: 460px;
+  opacity: 0.85;
+  margin-bottom: 34px;
+}
+
+.cta-grupo { display: flex; flex-wrap: wrap; gap: 18px; }
+
+.hero-arte {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+.hero-arte svg { width: 100%; max-width: 420px; height: auto; }
+
+.linha-dancarinos {
+  fill: none;
+  stroke: var(--champagne);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: desenhar 3.2s ease forwards 0.3s;
+}
+.linha-dancarinos.acento { stroke: var(--ember); }
+
+@keyframes desenhar { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .linha-dancarinos { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ============ BOTÕES ============ */
+.botao {
+  display: inline-block;
+  padding: 15px 38px;
+  background: transparent;
+  color: var(--champagne);
+  border: 1.5px solid var(--champagne);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85em;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.botao::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: var(--champagne);
+  transition: all 0.4s ease;
+  z-index: -1;
+}
+.botao:hover { color: var(--noir); letter-spacing: 2.5px; }
+.botao:hover::before { left: 0; }
+
+.botao-solido {
+  display: inline-block;
+  padding: 15px 38px;
+  background: var(--ember);
+  color: var(--ivory);
+  border: 1.5px solid var(--ember);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85em;
+  transition: 0.3s;
+  cursor: pointer;
+  font-family: var(--corpo);
+}
+.botao-solido:hover { background: transparent; color: var(--ember); }
+
+.botao-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 38px;
+  background: transparent;
+  color: #25D366;
+  border: 1.5px solid #25D366;
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85em;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.botao-whatsapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+.botao-whatsapp::before {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: #25D366; transition: all 0.4s ease; z-index: -1;
+}
+.botao-whatsapp:hover { color: var(--noir); }
+.botao-whatsapp:hover::before { left: 0; }
+
+/* ============ SECÇÕES ============ */
+section {
+  padding: 110px 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* secções de fundo alternado precisam de largura total */
+.fundo-smoke {
+  background: var(--smoke);
+  max-width: none;
+  padding: 110px 50px;
+}
+.fundo-smoke .conteudo-interno {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.eyebrow-num {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.1em;
+  color: var(--champagne);
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+section h2, .fundo-smoke h2 {
+  font-size: 2.4em;
+  color: var(--ivory);
+  margin-bottom: 28px;
+}
+section h2 span, .fundo-smoke h2 span { color: var(--ember); }
+
+.divisor {
+  width: 60px;
+  height: 2px;
+  background: var(--champagne);
+  margin: 0 0 40px 0;
+}
+
+/* ====== SOBRE ====== */
+#sobre { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+#sobre p { opacity: 0.85; margin-bottom: 18px; max-width: 520px; }
+#sobre .foto-sobre {
+  border-radius: 4px;
+  border: 1px solid rgba(198, 162, 86, 0.4);
+  overflow: hidden;
+}
+#sobre .foto-sobre img { width: 100%; height: 420px; object-fit: cover; }
+
+/* ====== CONQUISTAS ====== */
+.lista-conquistas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 10px;
+  border-top: 1px solid rgba(198, 162, 86, 0.25);
+}
+.conquista-item {
+  padding: 48px 0 48px;
+  border-right: 1px solid rgba(198, 162, 86, 0.15);
+  padding-right: 48px;
+  padding-left: 0;
+}
+.conquista-item:not(:first-child) { padding-left: 48px; }
+.conquista-item:last-child { border-right: none; }
+.conquista-item .ano {
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--champagne);
+  font-size: 2.6em;
+  display: block;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.conquista-item p { opacity: 0.75; font-size: 0.92em; line-height: 1.9; }
+
+/* ====== MISSÃO & VISÃO ====== */
+.mv-par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 10px;
+}
+.mv-bloco h3 {
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--champagne);
+  font-size: 1.6em;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+.mv-bloco p { opacity: 0.8; line-height: 1.9; }
+
+/* ====== VALORES ====== */
+.lista-valores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 10px;
+  border-top: 1px solid rgba(198, 162, 86, 0.2);
+}
+.valor-linha {
+  width: 50%;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(198, 162, 86, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.92em;
+  opacity: 0.85;
+}
+.valor-linha::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--champagne);
+  flex-shrink: 0;
+}
+
+/* ====== MODALIDADES ====== */
+.lista-modalidades {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 10px;
+  border-top: 1px solid rgba(198, 162, 86, 0.2);
+}
+.modalidade-linha {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(198, 162, 86, 0.1);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.1em;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.modalidade-linha:nth-child(odd) { padding-right: 40px; }
+.modalidade-linha:nth-child(even) {
+  padding-left: 40px;
+  border-left: 1px solid rgba(198, 162, 86, 0.1);
+}
+.modalidade-linha .num {
+  font-family: var(--corpo);
+  font-style: normal;
+  font-size: 0.6em;
+  color: var(--champagne);
+  letter-spacing: 1px;
+  opacity: 0.7;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+.modalidade-linha .nome-modalidade { flex: 1; }
+.modalidade-linha .preco {
+  font-family: var(--corpo);
+  font-style: normal;
+  font-size: 0.68em;
+  color: var(--champagne);
+  letter-spacing: 1px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ====== GALERIA ====== */
+.grade-galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.item-galeria {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--smoke);
+  border: 1px solid rgba(198, 162, 86, 0.2);
+  cursor: pointer;
+}
+
+.item-galeria .moldura-foto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--smoke);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+
+.item-galeria img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: grayscale(15%) brightness(0.94);
+}
+.item-galeria:hover img { transform: scale(1.03); filter: grayscale(0%) brightness(1); }
+
+.item-galeria .moldura-foto::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(21, 6, 7, 0.55), transparent 45%);
+  pointer-events: none;
+}
+
+.item-galeria .legenda-foto { padding: 14px 16px 16px; }
+.item-galeria .legenda-foto span.rotulo-foto {
+  display: block;
+  font-size: 0.68em;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--champagne);
+  margin-bottom: 4px;
+}
+.item-galeria .legenda-foto p {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.98em;
+  color: var(--ivory);
+  opacity: 0.9;
+}
+
+/* ====== LIGHTBOX ====== */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(21, 6, 7, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 40px;
+  flex-direction: column;
+  gap: 16px;
+}
+.lightbox.ativo { display: flex; }
+.lightbox img { max-width: min(94vw, 1000px); max-height: 88vh; object-fit: contain; border-radius: 4px; border: 1px solid rgba(198, 162, 86, 0.3); }
+.lightbox .legenda-lightbox { text-align: center; max-width: 600px; }
+.lightbox .legenda-lightbox span { display: block; font-size: 0.72em; text-transform: uppercase; letter-spacing: 1.5px; color: var(--champagne); margin-bottom: 4px; }
+.lightbox .legenda-lightbox p { font-family: var(--display); font-style: italic; color: var(--ivory); font-size: 1.1em; }
+.fechar-lightbox {
+  position: absolute; top: 24px; right: 32px;
+  background: none; border: 1px solid var(--champagne);
+  color: var(--champagne);
+  width: 42px; height: 42px; border-radius: 50%;
+  font-size: 1.2em; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: 0.3s;
+}
+.fechar-lightbox:hover { background: var(--champagne); color: var(--noir); }
+
+/* ====== VÍDEOS ====== */
+.lista-videos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(198, 162, 86, 0.2);
+  padding-top: 40px;
+}
+.video-item { display: flex; flex-direction: column; gap: 16px; }
+.video-item .moldura-video {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
+  overflow: hidden;
+}
+.video-item .moldura-video video {
+  width: 100%; height: 100%; display: block; border: 0;
+}
+.video-item .video-rotulo {
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--champagne);
+  display: block;
+}
+.video-item h4 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  color: var(--ivory);
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+/* ====== ÁUDIOS ====== */
+.lista-audios {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(198, 162, 86, 0.2);
+}
+.audio-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(198, 162, 86, 0.1);
+}
+.audio-info { }
+.audio-info .audio-rotulo {
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--champagne);
+  display: block;
+  margin-bottom: 8px;
+}
+.audio-info h4 {
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--ivory);
+  font-size: 1.3em;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.audio-info p { opacity: 0.65; font-size: 0.88em; line-height: 1.7; }
+.audio-player audio {
+  width: 100%;
+  filter: invert(88%) sepia(8%) saturate(400%) hue-rotate(340deg);
+}
+
+/* ====== INSCRIÇÃO ====== */
+#inscricao .conteudo-interno { max-width: 760px; margin: 0 auto; }
+#inscricao p.lead { opacity: 0.8; max-width: 520px; margin-bottom: 40px; }
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.campo { display: flex; flex-direction: column; gap: 8px; }
+.campo.largo { grid-column: 1 / -1; }
+.campo label {
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--champagne);
+}
+.campo input,
+.campo select,
+.campo textarea {
+  background: rgba(245, 235, 222, 0.04);
+  border: 1px solid rgba(198, 162, 86, 0.35);
+  border-radius: 3px;
+  padding: 13px 14px;
+  color: var(--ivory);
+  font-family: var(--corpo);
+  font-size: 0.95em;
+}
+.campo select option { background: var(--smoke); color: var(--ivory); }
+.campo textarea { resize: vertical; min-height: 100px; }
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus { outline: none; border-color: var(--ember); }
+.campo input::placeholder,
+.campo textarea::placeholder { color: rgba(245, 235, 222, 0.4); }
+form .acoes-form { grid-column: 1 / -1; display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+.aviso-form { grid-column: 1 / -1; font-size: 0.85em; color: var(--ember); display: none; }
+.aviso-form.ativo { display: block; }
+
+/* ====== CONTACTO ====== */
+#contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.lista-contacto { list-style: none; display: flex; flex-direction: column; gap: 22px; margin-top: 10px; }
+.lista-contacto li { display: flex; gap: 16px; align-items: flex-start; }
+.lista-contacto .rotulo {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--champagne);
+  display: block;
+  margin-bottom: 3px;
+}
+.lista-contacto a { text-decoration: none; }
+.lista-contacto a:hover { color: var(--ember); }
+.mapa-wrap {
+  border: 1px solid rgba(198, 162, 86, 0.35);
+  border-radius: 4px;
+  overflow: hidden;
+  height: 340px;
+}
+.mapa-wrap iframe { width: 100%; height: 100%; border: 0; filter: grayscale(60%) invert(92%) contrast(85%); }
+
+.redes-sociais { display: flex; gap: 16px; margin-top: 24px; }
+.redes-sociais a {
+  width: 42px; height: 42px;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  color: var(--champagne);
+  font-weight: 700;
+  font-size: 0.8em;
+  transition: 0.3s;
+}
+.redes-sociais a:hover { background: var(--champagne); color: var(--noir); }
+
+/* ====== RODAPÉ ====== */
+footer {
+  background: var(--noir);
+  border-top: 1px solid rgba(198, 162, 86, 0.3);
+  padding: 50px;
+  text-align: center;
+}
+footer .marca { justify-content: center; margin-bottom: 18px; }
+footer p { opacity: 0.6; font-size: 0.85em; margin-top: 8px; }
+footer .lema {
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--champagne);
+  font-size: 1.05em;
+  opacity: 1;
+  margin-bottom: 10px;
+}
+
+/* ====== WHATSAPP FLUTUANTE ====== */
+.whatsapp-flutuante {
+  position: fixed;
+  bottom: 26px; right: 26px;
+  width: 60px; height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  z-index: 900;
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+.whatsapp-flutuante:hover { transform: scale(1.08); }
+.whatsapp-flutuante svg { width: 30px; height: 30px; fill: #fff; }
+
+/* ====== REVEAL ON SCROLL ====== */
+.revelar { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.revelar.visivel { opacity: 1; transform: translateY(0); }
+
+/* ====== FOCO VISÍVEL ====== */
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+
+/* ============ RESPONSIVO ============ */
+@media (max-width: 900px) {
+  header { padding: 14px 22px; }
+
+  nav {
+    position: fixed;
+    top: 82px; left: 0; right: 0;
+    background: var(--noir);
+    flex-direction: column;
+    padding: 20px 30px;
+    gap: 18px;
+    border-bottom: 1px solid var(--champagne);
+    transform: translateY(-130%);
+    transition: transform 0.35s ease;
+    z-index: 999;
+  }
+  nav.ativo { transform: translateY(0); }
+  .menu-toggle { display: flex; }
+
+  #inicio { flex-direction: column; text-align: center; padding: 50px 24px; min-height: auto; }
+  .hero-texto { max-width: 100%; }
+  #inicio h1 { font-size: 2.3em; }
+  .cta-grupo { justify-content: center; }
+  .hero-arte svg { max-width: 260px; }
+
+  section { padding: 70px 24px; }
+  .fundo-smoke { padding: 70px 24px; }
+
+  #sobre { grid-template-columns: 1fr; }
+  #sobre .foto-sobre img { height: 260px; }
+  .mv-par { grid-template-columns: 1fr; gap: 40px; }
+  .lista-conquistas { grid-template-columns: 1fr; }
+  .conquista-item { border-right: none; padding-left: 0 !important; padding-right: 0; border-bottom: 1px solid rgba(198,162,86,0.15); }
+  .conquista-item:last-child { border-bottom: none; }
+  .lista-modalidades { grid-template-columns: 1fr; }
+  .modalidade-linha:nth-child(even) { padding-left: 0; border-left: none; }
+  .audio-linha { grid-template-columns: 1fr; gap: 20px; }
+  .grade-galeria { grid-template-columns: repeat(2, 1fr); }
+  .lista-videos { grid-template-columns: 1fr; }
+  form { grid-template-columns: 1fr; }
+  #contacto { grid-template-columns: 1fr; }
+  .valor-linha { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .grade-galeria { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .item-galeria .legenda-foto { padding: 10px 12px 12px; }
+  .item-galeria .legenda-foto p { font-size: 0.86em; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<header>
+  <a href="#inicio" class="marca">
+    <img src="logo.jpg" alt="Glamour Dance">
+    <span class="nome-marca">
+      <strong>Glamour Dance</strong>
+      <span>Academia de Dança</span>
+    </span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">História</a>
+    <a href="#missao-visao">Missão & Visão</a>
+    <a href="#modalidades">Modalidades</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#videos">Vídeos</a>
+    <a href="#inscricao">Inscrição</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ====== HERO ====== -->
+  <section id="inicio">
+    <div class="hero-texto">
+      <span class="eyebrow">Academia de Dança · Huambo, Angola</span>
+      <h1>Onde o estilo <em>ganha vida</em> através da dança.</h1>
+      <p class="lead">Fundada em 2017 no Huambo, a Glamour Dance forma bailarinos com técnica, disciplina e amor pela cultura angolana. Semba, Kizomba, Kuduro e muito mais — para todos os níveis.</p>
+      <div class="cta-grupo">
+        <a href="#inscricao" class="botao-solido">Inscreve-te já</a>
+        <a href="https://wa.me/244972096782?text=Ol%C3%A1%20Glamour%20Dance!%20Quero%20saber%20mais%20sobre%20as%20aulas." class="botao-whatsapp" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-arte" aria-hidden="true">
+      <svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+        <path class="linha-dancarinos" d="M150 60c-16 0-28 13-28 29 0 14 10 26 23 28-6 10-9 20-9 31 0 8 4 14 10 18-14 8-24 22-26 39-2 18 4 33 16 44 9 8 20 12 32 12"/>
+        <path class="linha-dancarinos" d="M150 60c16 0 28 13 28 29 0 12-7 22-17 27 18 6 30 21 33 40 3 21-6 42-24 55-10 7-21 11-33 11"/>
+        <path class="linha-dancarinos acento" d="M236 110c-15-2-29 6-34 20-4 12-1 25 8 34-9 14-12 31-7 47 7 23 27 39 51 41 11 1 22-1 31-7"/>
+        <path class="linha-dancarinos acento" d="M260 100c14 0 25 12 25 27 0 11-6 21-16 26 16 9 25 27 23 46-3 26-26 46-52 46-10 0-19-2-27-7"/>
+        <path class="linha-dancarinos" d="M120 240c-4 22 2 42 18 56 18 16 42 20 64 11"/>
+        <path class="linha-dancarinos acento" d="M300 250c8 20 5 41-9 57-16 18-40 24-62 17"/>
+        <circle class="linha-dancarinos" cx="150" cy="48" r="14"/>
+        <circle class="linha-dancarinos acento" cx="248" cy="92" r="13"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ====== HISTÓRIA ====== -->
+  <section id="sobre" class="revelar">
+    <div>
+      <span class="eyebrow-num">I.</span>
+      <h2>A nossa <span>história</span></h2>
+      <div class="divisor"></div>
+      <p>A Glamour Dance foi fundada a 22 de novembro de 2017 pelos professores Zumbíí, Moreno e Conquista — jovens apaixonados pela arte que decidiram transformar o talento em oportunidade, a cultura em identidade e a dança em instrumento de educação, inclusão e desenvolvimento social.</p>
+      <p>O nome resulta da união de dois vocábulos: <em>Glamour</em>, de origem francesa, que simboliza elegância, estilo e sofisticação; e <em>Dance</em>, do inglês, que significa dança. Esta união representa a nossa filosofia: ensinar a arte de dançar com técnica, disciplina, respeito e personalidade.</p>
+      <p>Desde a fundação, a academia conquistou reconhecimento em diversas competições. Em 2023, alcançámos quatro títulos, incluindo 1.º e 2.º lugar. Em 2026, reforçámos esse legado com os prémios de 1.º e 3.º lugar. Hoje, continuamos a crescer, formando bailarinos capazes de representar a cultura angolana dentro e fora do país.</p>
+    </div>
+    <div class="foto-sobre">
+      <img src="capa.jpg" alt="Academia Glamour Dance — Huambo, Angola">
+    </div>
+  </section>
+
+  <!-- ====== CONQUISTAS ====== -->
+  <div class="fundo-smoke revelar">
+    <div class="conteudo-interno">
+      <span class="eyebrow-num">II.</span>
+      <h2>As nossas <span>conquistas</span></h2>
+      <div class="divisor"></div>
+      <div class="lista-conquistas">
+        <div class="conquista-item">
+          <span class="ano">2023</span>
+          <p>1.º Lugar<br>2.º Lugar<br>Quatro títulos conquistados em diferentes competições.</p>
+        </div>
+        <div class="conquista-item">
+          <span class="ano">2026</span>
+          <p>1.º Lugar<br>3.º Lugar<br>Reafirmando o compromisso permanente com a excelência artística.</p>
+        </div>
+        <div class="conquista-item">
+          <span class="ano">2017</span>
+          <p>Fundação da academia<br>Cidade Alta, Anfiteatro da Cultura<br>Huambo, Angola</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== MISSÃO & VISÃO ====== -->
+  <section id="missao-visao" class="revelar">
+    <span class="eyebrow-num">III.</span>
+    <h2>Missão & <span>Visão</span></h2>
+    <div class="divisor"></div>
+    <div class="mv-par">
+      <div class="mv-bloco">
+        <h3>Missão</h3>
+        <p>Promover a dança como instrumento de educação, valorização cultural, inclusão social e desenvolvimento humano, formando bailarinos de excelência, conscientes da importância da arte na construção de uma sociedade mais unida e culturalmente rica.</p>
+      </div>
+      <div class="mv-bloco">
+        <h3>Visão</h3>
+        <p>Ser uma academia de referência em Angola e internacionalmente, reconhecida pela qualidade do ensino, pela valorização da cultura nacional e pela formação de artistas que inspirem novas gerações.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:80px;">Nossos <span>Valores</span></h2>
+    <div class="divisor"></div>
+    <div class="lista-valores">
+      <div class="valor-linha">Excelência</div>
+      <div class="valor-linha">Disciplina</div>
+      <div class="valor-linha">Respeito</div>
+      <div class="valor-linha">Ética</div>
+      <div class="valor-linha">União</div>
+      <div class="valor-linha">Criatividade</div>
+      <div class="valor-linha">Responsabilidade</div>
+      <div class="valor-linha">Espírito de equipa</div>
+      <div class="valor-linha">Valorização da cultura angolana</div>
+      <div class="valor-linha">Inclusão social</div>
+    </div>
+  </section>
+
+  <!-- ====== MODALIDADES ====== -->
+  <div class="fundo-smoke revelar" id="modalidades">
+    <div class="conteudo-interno">
+      <span class="eyebrow-num">IV.</span>
+      <h2>Nossas <span>Modalidades</span></h2>
+      <div class="divisor"></div>
+      <div class="lista-modalidades">
+        <div class="modalidade-linha"><span class="num">01</span><span class="nome-modalidade">Semba</span><span class="preco">3.000 Kz/mês</span></div>
+        <div class="modalidade-linha"><span class="num">02</span><span class="nome-modalidade">Kizomba</span><span class="preco">3.000 Kz/mês</span></div>
+        <div class="modalidade-linha"><span class="num">03</span><span class="nome-modalidade">Kuduro</span><span class="preco">3.000 Kz/mês</span></div>
+        <div class="modalidade-linha"><span class="num">04</span><span class="nome-modalidade">Afro Dance</span><span class="preco">3.000 Kz/mês</span></div>
+        <div class="modalidade-linha"><span class="num">05</span><span class="nome-modalidade">Danças Tradicionais Angolanas</span><span class="preco">3.000 Kz/mês</span></div>
+        <div class="modalidade-linha"><span class="num">06</span><span class="nome-modalidade">Danças Urbanas</span><span class="preco">3.000 Kz/mês</span></div>
+        <div class="modalidade-linha"><span class="num">07</span><span class="nome-modalidade">Coreografia para Eventos</span><span class="preco">3.000 Kz/mês</span></div>
+        <div class="modalidade-linha"><span class="num">08</span><span class="nome-modalidade">Todos os níveis</span><span class="preco">3.000 Kz/mês</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== GALERIA ====== -->
+  <section id="galeria" class="revelar">
+    <span class="eyebrow-num">V.</span>
+    <h2>Galeria</h2>
+    <div class="divisor"></div>
+    <div class="grade-galeria">
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto1.jpg" alt="Alguns alunos da Glamour Dance"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Pista</span><p>Alguns alunos da Glamour</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto2.jpg" alt="Prática de passos em dupla"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Conexão</span><p>Prática de passos em dupla</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto3.jpg" alt="Casal em piso de madeira"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Ensaio</span><p>Casal em piso</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto4.jpg" alt="Casal"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Conexão</span><p>Casal</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto5.jpg" alt="Turma em aula de Semba"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Turma</span><p>Turma em aula de Semba</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto6.jpg" alt="Turma em aula de Kizomba"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Turma</span><p>Turma em aula de Kizomba</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto7.jpg" alt="Momentos marcantes"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Convívio</span><p>Momentos marcantes</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto8.jpg" alt="Momentos históricos"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Convívio</span><p>Momentos históricos</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto9.jpg" alt="A raiz do ritmo ao vivo"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Ritmo</span><p>A raiz do ritmo ao vivo</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto10.jpg" alt="O embrace em kizomba"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Detalhe</span><p>O embrace em kizomba</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto11.jpg" alt="Alunos em apresentação"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Avançado</span><p>Alunos em Prática</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto12.jpg" alt="Alegria na aula"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Comunidade</span><p>Alegria na aula</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto13.jpg" alt="Alunos da Glamour Dance"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Equipa</span><p>Alunos da Glamour Dance</p></div>
+      </div>
+      <div class="item-galeria">
+        <div class="moldura-foto"><img src="foto14.jpg" alt="Professores"></div>
+        <div class="legenda-foto"><span class="rotulo-foto">Festa</span><p>Professores</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== VÍDEOS ====== -->
+  <div class="fundo-smoke revelar" id="videos">
+    <div class="conteudo-interno">
+      <span class="eyebrow-num">VI.</span>
+      <h2>Vídeos</h2>
+      <div class="divisor"></div>
+      <div class="lista-videos">
+        <div class="video-item">
+          <div class="moldura-video"><video src="video1.mp4" controls preload="metadata" playsinline></video></div>
+          <span class="video-rotulo">Aula</span>
+          <h4>Fundamentos do passo base</h4>
+        </div>
+        <div class="video-item">
+          <div class="moldura-video"><video src="video2.mp4" controls preload="metadata" playsinline></video></div>
+          <span class="video-rotulo">Aula</span>
+          <h4>Conexão e embrace</h4>
+        </div>
+        <div class="video-item">
+          <div class="moldura-video"><video src="video3.mp4" controls preload="metadata" playsinline></video></div>
+          <span class="video-rotulo">Aula</span>
+          <h4>Variações e estilo</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== ÁUDIOS ====== -->
+  <section id="audios" class="revelar">
+    <span class="eyebrow-num">VII.</span>
+    <h2>Áudios</h2>
+    <div class="divisor"></div>
+    <div class="lista-audios">
+      <div class="audio-linha">
+        <div class="audio-info">
+          <span class="audio-rotulo">Mensagem</span>
+          <h4>Convite à academia</h4>
+          <p>Ouve a nossa mensagem de apresentação e descobre o espírito da Glamour Dance.</p>
+        </div>
+        <div class="audio-player">
+          <audio controls preload="none">
+            <source src="audio1.mpeg" type="audio/mpeg">
+            <a href="audio1.mpeg">Descarrega aqui</a>.
+          </audio>
+        </div>
+      </div>
+      <div class="audio-linha">
+        <div class="audio-info">
+          <span class="audio-rotulo">Amostra musical</span>
+          <h4>Ritmo de Semba</h4>
+          <p>Uma amostra do compasso que ensinamos nas aulas, direto das nossas sessões.</p>
+        </div>
+        <div class="audio-player">
+          <audio controls preload="none">
+            <source src="audio2.mpeg" type="audio/mpeg">
+            <a href="audio2.mpeg">Descarrega aqui</a>.
+          </audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INSCRIÇÃO ====== -->
+  <div class="fundo-smoke revelar" id="inscricao">
+    <div class="conteudo-interno">
+      <span class="eyebrow-num">VIII.</span>
+      <h2>Inscrição</h2>
+      <div class="divisor"></div>
+      <p class="lead">Preenche os teus dados e envia diretamente para o nosso WhatsApp — respondemos com os horários disponíveis no mesmo dia.</p>
+
+      <form id="form-inscricao">
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="O teu nome" required>
+        </div>
+        <div class="campo">
+          <label for="idade">Idade</label>
+          <input type="number" id="idade" name="idade" placeholder="Ex: 24" min="5" max="99" required>
+        </div>
+        <div class="campo">
+          <label for="telefone">Telefone / WhatsApp</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="9XX XXX XXX" required>
+        </div>
+        <div class="campo">
+          <label for="modalidade">Modalidade</label>
+          <select id="modalidade" name="modalidade" required>
+            <option value="">Escolhe uma opção — 3.000 Kz/mês</option>
+            <option value="Semba">Semba — 3.000 Kz/mês</option>
+            <option value="Kizomba">Kizomba — 3.000 Kz/mês</option>
+            <option value="Kuduro">Kuduro — 3.000 Kz/mês</option>
+            <option value="Afro Dance">Afro Dance — 3.000 Kz/mês</option>
+            <option value="Danças Tradicionais Angolanas">Danças Tradicionais Angolanas — 3.000 Kz/mês</option>
+            <option value="Danças Urbanas">Danças Urbanas — 3.000 Kz/mês</option>
+            <option value="Ainda não sei">Ainda não sei</option>
+          </select>
+        </div>
+        <div class="campo largo">
+          <label for="nivel">Nível</label>
+          <select id="nivel" name="nivel">
+            <option value="Iniciante">Iniciante</option>
+            <option value="Intermédio">Intermédio</option>
+            <option value="Avançado">Avançado</option>
+          </select>
+        </div>
+        <div class="campo largo">
+          <label for="mensagem">Mensagem (opcional)</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Horário preferido, dúvidas, etc."></textarea>
+        </div>
+        <div class="acoes-form">
+          <button type="submit" class="botao-solido">Enviar inscrição via WhatsApp</button>
+        </div>
+        <p class="aviso-form" id="aviso-form">Preenche pelo menos nome, idade, telefone e modalidade antes de enviar.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====== CONTACTO ====== -->
+  <section id="contacto" class="revelar">
+    <div>
+      <span class="eyebrow-num">IX.</span>
+      <h2>Contacto</h2>
+      <div class="divisor"></div>
+      <ul class="lista-contacto">
+        <li>
+          <div>
+            <span class="rotulo">Endereço</span>
+            Anfiteatro da Cultura, Cidade Alta, Huambo, Angola
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="rotulo">WhatsApp / Telefone</span>
+            <a href="https://wa.me/244972096782" target="_blank" rel="noopener">+244 972 096 782</a>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="rotulo">Horário das aulas</span>
+            Segunda-feira a Sábado, 18h00 — 20h00
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="rotulo">Fundadores</span>
+            Prof. Zumbíí &bull; Prof. Moreno &bull; Prof. Conquista
+          </div>
+        </li>
+      </ul>
+
+      <div class="redes-sociais">
+        <a href="#" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+        <a href="#" aria-label="Facebook" target="_blank" rel="noopener">FB</a>
+        <a href="https://wa.me/244972096782" aria-label="WhatsApp" target="_blank" rel="noopener">WA</a>
+      </div>
+    </div>
+
+    <div class="mapa-wrap">
+      <iframe
+        src="https://www.google.com/maps?q=Cidade+Alta,+Huambo,+Angola&output=embed"
+        loading="lazy"
+        title="Localização Glamour Dance — Cidade Alta, Huambo">
+      </iframe>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====== LIGHTBOX ====== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button class="fechar-lightbox" id="fechar-lightbox" aria-label="Fechar">&times;</button>
+  <img src="" alt="" id="lightbox-imagem">
+  <div class="legenda-lightbox">
+    <span id="lightbox-rotulo"></span>
+    <p id="lightbox-texto"></p>
+  </div>
+</div>
+
+<!-- ====== WHATSAPP FLUTUANTE ====== -->
+<a href="https://wa.me/244972096782?text=Ol%C3%A1%20Glamour%20Dance!" class="whatsapp-flutuante" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+  </svg>
+</a>
+
+<!-- ====== RODAPÉ ====== -->
+<footer>
+  <a href="#inicio" class="marca">
+    <img src="logo.jpg" alt="Glamour Dance" style="height:46px;">
+  </a>
+  <p class="lema">"Mais do que dançar, inspiramos vidas. Mais do que ensinar, construímos um legado."</p>
+  <p>&copy; 2026 Academia de Dança Glamour Dance &bull; Cidade Alta, Huambo, Angola &bull; Todos os direitos reservados.</p>
+</footer>
+
+<script>
+/* ====== MENU HAMBÚRGUER ====== */
+const menuToggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('header nav');
+
+menuToggle.addEventListener('click', () => {
+  const aberto = nav.classList.toggle('ativo');
+  menuToggle.setAttribute('aria-expanded', String(aberto));
+});
+
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('ativo');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* ====== REVEAL ON SCROLL ====== */
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach(entrada => {
+    if (entrada.isIntersecting) {
+      entrada.target.classList.add('visivel');
+      observador.unobserve(entrada.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.revelar').forEach(el => observador.observe(el));
+
+/* ====== LIGHTBOX ====== */
+const lightbox = document.getElementById('lightbox');
+const lightboxImagem = document.getElementById('lightbox-imagem');
+const lightboxRotulo = document.getElementById('lightbox-rotulo');
+const lightboxTexto = document.getElementById('lightbox-texto');
+const fecharLightbox = document.getElementById('fechar-lightbox');
+
+document.querySelectorAll('.item-galeria').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    const rotulo = item.querySelector('.rotulo-foto')?.textContent || '';
+    const texto = item.querySelector('.legenda-foto p')?.textContent || '';
+    lightboxImagem.src = img.src;
+    lightboxImagem.alt = img.alt;
+    lightboxRotulo.textContent = rotulo;
+    lightboxTexto.textContent = texto;
+    lightbox.classList.add('ativo');
+    fecharLightbox.focus();
+  });
+});
+
+function fecharCaixa() { lightbox.classList.remove('ativo'); }
+fecharLightbox.addEventListener('click', fecharCaixa);
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) fecharCaixa(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharCaixa(); });
+
+/* ====== FORMULÁRIO → WHATSAPP ====== */
+const formInscricao = document.getElementById('form-inscricao');
+const avisoForm = document.getElementById('aviso-form');
+
+formInscricao.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const nome      = document.getElementById('nome').value.trim();
+  const idade     = document.getElementById('idade').value.trim();
+  const telefone  = document.getElementById('telefone').value.trim();
+  const modalidade = document.getElementById('modalidade').value;
+  const nivel     = document.getElementById('nivel').value;
+  const mensagem  = document.getElementById('mensagem').value.trim();
+
+  if (!nome || !idade || !telefone || !modalidade) {
+    avisoForm.classList.add('ativo');
+    avisoForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  avisoForm.classList.remove('ativo');
+
+  const texto =
+    `Olá Glamour Dance! Quero inscrever-me.%0A%0A` +
+    `*Nome:* ${encodeURIComponent(nome)}%0A` +
+    `*Idade:* ${encodeURIComponent(idade)}%0A` +
+    `*Telefone:* ${encodeURIComponent(telefone)}%0A` +
+    `*Modalidade:* ${encodeURIComponent(modalidade)}%0A` +
+    `*Nível:* ${encodeURIComponent(nivel)}` +
+    (mensagem ? `%0A*Mensagem:* ${encodeURIComponent(mensagem)}` : '');
+
+  window.open(`https://wa.me/244972096782?text=${texto}`, '_blank');
+});
+</script>
+
+</body>
+</html>
